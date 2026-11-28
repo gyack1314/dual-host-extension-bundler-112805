@@ -1,0 +1,59 @@
+{
+  "profiles": {
+    "desk": {
+      "awaitInit": true,
+      "apis": [
+        "register",
+        "obtain"
+      ],
+      "size": 800,
+      "condition": "desk"
+    },
+    "offline": {
+      "awaitInit": false,
+      "apis": [
+        "register"
+      ],
+      "size": 270,
+      "condition": "terminal"
+    }
+  },
+  "resolution": {
+    "fixture:conditional": {
+      "desk": "modules/desk.mjs",
+      "terminal": "modules/terminal.mjs"
+    }
+  },
+  "requests": [
+    [
+      "load",
+      "modules/main.mjs"
+    ],
+    [
+      "call",
+      "lookup",
+      3
+    ],
+    [
+      "call",
+      "adjust"
+    ],
+    [
+      "call",
+      "lookup",
+      3
+    ],
+    [
+      "load",
+      "modules/bad-cycle.mjs"
+    ],
+    [
+      "load",
+      "modules/desk.mjs",
+      "offline"
+    ]
+  ],
+  "values": {
+    "evening": "room-7"
+  }
+}
