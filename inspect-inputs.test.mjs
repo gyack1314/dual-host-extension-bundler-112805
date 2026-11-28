@@ -9,7 +9,7 @@ import { inspectInputs } from './inspect-inputs.mjs';
 
 const bundled = fileURLToPath(new URL('./inputs/', import.meta.url));
 const cli = fileURLToPath(new URL('./inspect-inputs.mjs', import.meta.url));
-const expected = ["hosts.json", "modules/bad-cycle.mjs", "modules/bad-peer.mjs", "modules/cycles.mjs", "modules/desk.mjs", "modules/main.mjs", "modules/registrations.mjs", "modules/table.mjs", "modules/terminal.mjs"];
+const expected = ["hosts.json", "modules/ambiguous.mjs", "modules/bad-cycle.mjs", "modules/bad-peer.mjs", "modules/cycles.mjs", "modules/desk.mjs", "modules/main.mjs", "modules/registrations.mjs", "modules/table.mjs", "modules/terminal.mjs"];
 
 test('清单准确列出本项目资料及字节数', async () => {
   const result = await inspectInputs(bundled);

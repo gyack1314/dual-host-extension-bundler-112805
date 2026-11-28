@@ -14,7 +14,7 @@
       "apis": [
         "register"
       ],
-      "size": 270,
+      "size": 600,
       "condition": "terminal"
     }
   },
@@ -51,6 +51,12 @@
       "load",
       "modules/desk.mjs",
       "offline"
+    ],
+    [
+      "loadExport",
+      "modules/ambiguous.mjs",
+      "draft",
+      "desk"
     ]
   ],
   "values": {
